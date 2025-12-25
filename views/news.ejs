@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости Ведомости - <%= category %></title>
+    
+</head>
+<body>
+    <div class="container">
+        <h3><%= count %> последних новостей в категории <%= category %></h3>
+        
+        <dl>
+            <% items.forEach((item, index) => { %>
+                <dt>
+                    <%= item.title %>
+                    <% if (item.link) { %>
+                        <br><a href="<%= item.link %>" class="news-link" target="_blank">Читать полностью</a>
+                    <% } %>
+                </dt>
+                <dd>
+                    <%= item.description || 'Описание отсутствует' %>
+                    <% if (item.pubDate) { %>
+                        <div class="pub-date">Опубликовано: <%= new Date(item.pubDate).toLocaleString('ru-RU') %></div>
+                    <% } %>
+                </dd>
+            <% }); %>
+        </dl>
+        
+        <a href="/" class="back-link">← Вернуться к выбору категорий</a>
+    </div>
+</body>
+</html>
